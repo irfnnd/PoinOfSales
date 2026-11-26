@@ -200,8 +200,8 @@
                 </li>
               </ul>
             </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">
+            <li class="nav-item <?= (request()->getUri()->getSegment(1) == 'reports') ? 'menu-open' : '' ?>">
+              <a href="#" class="nav-link <?= (request()->getUri()->getSegment(1) == 'reports') ? 'aktif' : '' ?>">
                 <i class="nav-icon fas fa-chart-pie"></i>
                 <p>
                   Reports
@@ -210,14 +210,14 @@
               </a>
               <ul class="nav nav-treeview">
                 <li class="nav-item">
-                  <a href="../tables/simple.html" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                  <a href="<?= base_url('reports/sales'); ?>" class="nav-link <?= (request()->getUri()->getSegment(1) == 'reports' && request()->getUri()->getSegment(2) == 'sales') ? 'aktif2' : '' ?>">
+                    <i class="nav-icon <?= (request()->getUri()->getSegment(1) == 'reports' && request()->getUri()->getSegment(2) == 'sales') ? 'fas fa-dot-circle' : 'far fa-circle' ?>"></i>
                     <p>Sales</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a href="../tables/data.html" class="nav-link">
-                    <i class="far fa-circle nav-icon"></i>
+                  <a href="<?= base_url('reports/stocks'); ?>" class="nav-link <?= (request()->getUri()->getSegment(1) == 'reports' && request()->getUri()->getSegment(2) == 'stocks') ? 'aktif2' : '' ?>">
+                    <i class="nav-icon <?= (request()->getUri()->getSegment(1) == 'reports' && request()->getUri()->getSegment(2) == 'stocks') ? 'fas fa-dot-circle' : 'far fa-circle' ?>"></i>
                     <p>Stocks</p>
                   </a>
                 </li>

@@ -88,3 +88,40 @@ function indo_date($date) {
     // Format menjadi 'DD-NamaBulan-YYYY'
     return $d . ' ' . $monthName . ' ' . $y;
 }
+
+if (!function_exists('generate_barcode_svg')) {
+    function generate_barcode_svg(string $code): string
+    {
+        if (!class_exists('\Picqer\Barcode\BarcodeGeneratorSVG')) {
+            require_once FCPATH . 'assets/vendor/autoload.php';
+        }
+        $generator = new \Picqer\Barcode\BarcodeGeneratorSVG();
+        $svg = $generator->getBarcode($code, $generator::TYPE_CODE_128);
+        return 'data:image/svg+xml;base64,' . base64_encode($svg);
+    }
+}
+
+if (!function_exists('generate_qrcode_svg')) {
+    function generate_qrcode_svg(string $data, int $size = 150): string
+    {
+        $qrCode = new \Endroid\QrCode\QrCode($data);
+        $matrixFactory = new \Endroid\QrCode\Bacon\MatrixFactory();
+        $matrix = $matrixFactory->create($qrCode);
+        $count = $matrix->getBlockCount();
+        $margin = 1;
+        $total = $count + ($margin * 2);
+
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . $total . ' ' . $total . '" width="' . $size . '" height="' . $size . '" shape-rendering="crispEdges">';
+        $svg .= '<rect width="' . $total . '" height="' . $total . '" fill="#ffffff"/>';
+        for ($row = 0; $row < $count; $row++) {
+            for ($col = 0; $col < $count; $col++) {
+                if ($matrix->getBlockValue($row, $col) === 1) {
+                    $svg .= '<rect x="' . ($col + $margin) . '" y="' . ($row + $margin) . '" width="1" height="1" fill="#000000"/>';
+                }
+            }
+        }
+        $svg .= '</svg>';
+
+        return 'data:image/svg+xml;base64,' . base64_encode($svg);
+    }
+}

@@ -59,10 +59,23 @@ $routes->post('trancactions/stocks/out/save', 'Stock::stockOutSave', ['filter' =
 $routes->get('trancactions/stocks/out/delete/(:segment)/(:segment)', 'Stock::stockOutDelete/$1/$2', ['filter' => 'notUser']);
 
 $routes->match(['get', 'post'], 'trancactions/sales', 'Sale::index', ['filter' => 'notUser']);
+$routes->match(['get', 'post'], 'transactions/sales', 'Sale::index', ['filter' => 'notUser']);
 
 $routes->post('trancactions/sales/addCart', 'Sale::addCart');
+$routes->post('transactions/sales/addCart', 'Sale::addCart');
+
+$routes->post('trancactions/sales/removeCart', 'Sale::removeCart');
 $routes->post('transactions/sales/removeCart', 'Sale::removeCart');
+
+$routes->post('trancactions/sales/processPayment', 'Sale::processPayment', ['filter' => 'notUser']);
 $routes->post('transactions/sales/processPayment', 'Sale::processPayment', ['filter' => 'notUser']);
+$routes->get('transactions/sales/receipt/(:num)', 'Sale::printReceipt/$1', ['filter' => 'notUser']);
+$routes->get('trancactions/sales/receipt/(:num)', 'Sale::printReceipt/$1', ['filter' => 'notUser']);
+
+// Reports
+$routes->get('reports/sales', 'Report::sales', ['filter' => 'notUser']);
+$routes->get('reports/sales/detail/(:num)', 'Report::saleDetail/$1', ['filter' => 'notUser']);
+$routes->get('reports/stocks', 'Report::stocks', ['filter' => 'notUser']);
 
 
 

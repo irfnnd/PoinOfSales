@@ -26,20 +26,15 @@
                     </a>
                 </div>
             </div>
-            <div class="card-body " id="printableArea">
-                <?php
-                require 'assets/vendor/autoload.php';
-                $generatorPNG = new \Picqer\Barcode\BarcodeGeneratorPNG();
-                $barcode = base64_encode($generatorPNG->getBarcode($item['barcode'], $generatorPNG::TYPE_CODE_128));
-                echo '<img src="data:image/png;base64,' . $barcode . '" alt="Barcode" style="width: 2in; height: .8in">';
-                ?>
+            <div class="card-body" id="printableAreaBarcode">
+                <img src="<?= generate_barcode_svg($item['barcode']); ?>" alt="Barcode" style="width: 2in; height: .8in">
                 <br>
                 <?= esc($item['barcode']); ?><br>
                 <?= esc($item['name']); ?>
                 Rp.<?= esc($item['price']); ?> <br>
-                <a href="<?= site_url('products/items/barcode_print/'.$item['item_id']) ?>" id="items" class="btn btn-sm btn-default mt-2">
-                        <i class="fas fa-print"></i> Print
-                    </a>
+                <a href="<?= site_url('products/items/barcode_print/'.$item['item_id']) ?>" target="_blank" class="btn btn-sm btn-default mt-2">
+                    <i class="fas fa-print"></i> Print
+                </a>
             </div>
         </div>
     </div>
@@ -50,32 +45,15 @@
                 <div class="ml-auto">
                 </div>
             </div>
-            <div class="card-body" id="printableArea">
-                <?php
-                require 'vendor/autoload.php'; // Sesuaikan path ini sesuai dengan struktur proyek Anda
-                
-                use Endroid\QrCode\QrCode;
-                use Endroid\QrCode\Writer\PngWriter;
-
-                // Data untuk QR code
-                $data = $item['barcode'];  // Ganti dengan data yang diinginkan
-                
-                // Buat instance QR Code
-                $qrCode = new QrCode($data);
-                $qrCode->setSize(150);
-
-                // Generate QR code image string
-                $writer = new PngWriter();
-                $qrCodeImage = base64_encode($writer->write($qrCode)->getString());
-                echo '<img src="data:image/png;base64,' . $qrCodeImage . '" alt="QR Code" style="width: 1.7in;">';
-                ?>
+            <div class="card-body" id="printableAreaQR">
+                <img src="<?= generate_qrcode_svg($item['barcode'], 150); ?>" alt="QR Code" style="width: 1.7in;">
                 <br>
-                <?= esc($data); ?><br>
+                <?= esc($item['barcode']); ?><br>
                 <?= esc($item['name'] ?? 'Nama Item'); ?>
                 Rp.<?= esc($item['price'] ?? 'Harga Item'); ?> <br>
-                <a href="<?= site_url('products/items/qrcode_print/'.$item['item_id']) ?>" id="items" class="btn btn-sm btn-default mt-2" >
-                        <i class="fas fa-print"></i> Print
-                    </a>
+                <a href="<?= site_url('products/items/qrcode_print/'.$item['item_id']) ?>" target="_blank" class="btn btn-sm btn-default mt-2">
+                    <i class="fas fa-print"></i> Print
+                </a>
             </div>
         </div>
     </div>

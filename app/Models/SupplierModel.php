@@ -6,7 +6,7 @@ use CodeIgniter\Model;
 
 class SupplierModel extends Model
 {
-    protected $table = 'Suppliers';
+    protected $table = 'suppliers';
     protected $primaryKey = 'supplier_id';
     protected $allowedFields = ['name', 'phone', 'address', 'description', 'created_at', 'updated_at']; // Sesuaikan dengan kolom pada tabel Anda
 
