@@ -45,7 +45,7 @@ Aplikasi **Point of Sales (POS)** berbasis web yang dibangun menggunakan **CodeI
 | **Struk Thermal** | ![Thermal Receipt](docs/screenshots/thermal-receipt.png) |
 | **Data Produk** | ![Items & Barcode](docs/screenshots/items.png) |
 | **Items Barcode** | ![Items & Barcode](docs/screenshots/barcode.png) |
-| **Laporan Penjualan** | ![Sales Report](docs/screenshots/report.png) |
+| **Laporan Penjualan** | ![Sales Report](docs/screenshots/sales-report.png) |
 
 ---
 
